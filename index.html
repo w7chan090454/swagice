@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nongice — about me</title>
+  <meta name="description" content="หน้า about me ของ Nongice — Swag of us, Sisaket, TH. About me, links, and a little music.">
+  <meta name="theme-color" content="#050506">
+  <meta property="og:title" content="Nongice — about me">
+  <meta property="og:description" content="Swag of us · Sisaket, TH">
+  <meta property="og:type" content="profile">
+  <meta property="og:image" content="assets/avatar.jpg">
+  <link rel="icon" href="assets/favicon.svg?v=14" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=14">
+</head>
+<body>
+  <!-- background -->
+  <div class="bg" aria-hidden="true">
+    <img id="bgImage" class="bg-image" alt="" decoding="async" hidden>
+    <video id="bgVideo" class="bg-video" muted loop playsinline preload="auto" hidden></video>
+    <div class="bg-aura"></div>
+    <div class="bg-tint"></div>
+    <canvas id="bgFx" class="bg-fx"></canvas>
+    <div class="bg-scanlines" hidden></div>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- one-page about me -->
+  <main class="stage" id="top">
+    <header class="identity">
+      <div class="avatar-wrap">
+        <div class="avatar-ring">
+          <img id="avatar" class="avatar" src="assets/avatar.jpg" alt="ภาพโปรไฟล์ของ Nongice" width="112" height="112">
+        </div>
+        <span class="avatar-status" id="avatarStatus" role="img" aria-label="สถานะ"></span>
+      </div>
+
+      <div class="who">
+        <div class="name-row">
+          <h1><span id="name">Nongice</span> <span class="bar" aria-hidden="true">|</span></h1>
+          <ul class="badges" id="badges" aria-label="Badges"></ul>
+        </div>
+        <p class="role">
+          <span id="roleLead">Swag</span>
+          <span class="role-accent" id="roleName">of us</span>
+        </p>
+        <p class="submeta">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="statusText">24/7</span>
+          <span class="dot" aria-hidden="true">·</span>
+          <span id="location">Sisaket, TH</span>
+          <span class="dot" aria-hidden="true">·</span>
+          <span id="clock">--:--</span>
+        </p>
+      </div>
+    </header>
+
+    <section class="presence-row" id="presenceRow" aria-label="Presence"></section>
+
+    <nav class="glyphs" id="glyphRow" aria-label="Social links"></nav>
+
+    <div class="meta-row">
+      <div class="meta-left">
+        <span class="meta-item" title="Views">
+          <span class="icon" data-icon="eye" aria-hidden="true"></span>
+          <b id="views">—</b>
+        </span>
+        <span class="meta-divider" aria-hidden="true"></span>
+        <span class="meta-item">
+          <span class="icon" data-icon="pin" aria-hidden="true"></span>
+          <span id="metaLocation">Sisaket</span>
+        </span>
+      </div>
+      <div class="meta-right">
+        <button class="vote" id="likeBtn" type="button" aria-label="Like" aria-pressed="false">
+          <span class="icon" data-icon="thumbUp" aria-hidden="true"></span>
+          <span id="likeCount">0</span>
+        </button>
+        <button class="vote" id="dislikeBtn" type="button" aria-label="Dislike" aria-pressed="false">
+          <span class="icon" data-icon="thumbDown" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- music dock -->
+  <section class="dock" id="dock" aria-label="Music player">
+    <div class="dock-track">
+      <img id="cover" class="cover" src="assets/cover-track.jpg" alt="" width="52" height="52">
+      <div class="track-meta">
+        <p><a id="trackTitle" href="https://youtu.be/xyUQKDE57Ag?si=LkNzaCTMO6GriJmt" target="_blank" rel="noopener noreferrer">Get You (feat. Kali Uchis)</a></p>
+        <p id="trackArtist">Daniel Caesar, Kali Uchis</p>
+      </div>
+    </div>
+
+    <div class="dock-center">
+      <div class="controls">
+        <button class="ctrl" id="prevBtn" type="button" aria-label="เพลงก่อนหน้า">
+          <span class="icon" data-icon="prev" aria-hidden="true"></span>
+        </button>
+        <button class="play-btn" id="playBtn" type="button" aria-label="เล่นเพลง" aria-pressed="false">
+          <span class="icon" data-icon="play" aria-hidden="true"></span>
+        </button>
+        <button class="ctrl" id="nextBtn" type="button" aria-label="เพลงถัดไป">
+          <span class="icon" data-icon="next" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="progress-row">
+        <span class="time" id="curTime">0:00</span>
+        <input class="seek" id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="ตำแหน่งเพลง">
+        <span class="time" id="durTime">4:38</span>
+      </div>
+    </div>
+
+    <div class="dock-lyric">
+      <span id="lyric" class="lyric-text"></span>
+    </div>
+  </section>
+
+  <!-- about modal -->
+  <div class="modal" id="aboutModal" hidden>
+    <div class="modal-backdrop" data-close-about></div>
+    <section class="about-card" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+      <button class="modal-close" type="button" data-close-about aria-label="ปิด">
+        <span class="icon" data-icon="close" aria-hidden="true"></span>
+      </button>
+      <p class="kicker">About me</p>
+      <h2 id="aboutTitle">Nongice</h2>
+      <p class="about-bio" id="aboutBio"></p>
+      <ul class="about-tags" id="aboutTags" aria-label="Tags"></ul>
+      <div class="about-links" id="aboutLinks"></div>
+      <div class="about-foot">
+        <span class="about-foot-text" id="aboutFoot"></span>
+        <button class="pill-btn light" id="copyBtn" type="button">
+          <span class="icon" data-icon="copy" aria-hidden="true"></span>
+          <span class="pill-label">Copy link</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">หน้านี้ต้องใช้ JavaScript สำหรับเครื่องเล่นเพลงและปุ่มต่าง ๆ</p></noscript>
+
+  <script src="js/data.js?v=17"></script>
+  <script src="js/app.js?v=15" defer></script>
+</body>
+</html>
